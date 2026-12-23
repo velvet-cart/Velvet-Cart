@@ -1,0 +1,310 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Cart | Fashion, Beauty & Global Deals</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF7F5',
+                        blush: {
+                            50: '#FDF2F4',
+                            100: '#FCE7EB',
+                            200: '#F9D0D9',
+                            500: '#E11D48',
+                            600: '#BE123C',
+                        },
+                        rosegold: {
+                            400: '#D4A373',
+                            500: '#B76E79',
+                            600: '#9E5863',
+                        },
+                        charcoal: '#1F1D20'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Cleanly hide horizontal scrollbars on category strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-blush-200 selection:text-charcoal flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-charcoal text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
+        <span class="inline-flex items-center gap-2">
+            <i class="fa-solid fa-sparkles text-rosegold-400"></i>
+            <span id="announcement-text">Curated Fashion, Beauty & Global Deals • Live Google Sheets Sync</span>
+        </span>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 md:h-20 gap-3">
+
+                <!-- Brand Logo Button (Triple-click / triple-tap within 1.5s opens Admin Login) -->
+                <div class="flex items-center gap-2.5 select-none">
+                    <button
+                        type="button"
+                        id="brand-logo-btn"
+                        style="touch-action: manipulation;"
+                        class="flex items-center gap-2.5 text-left group focus:outline-none cursor-pointer"
+                        aria-label="Velvet Cart Home"
+                    >
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-rosegold-500 to-blush-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-gem text-lg"></i>
+                        </div>
+                        <div>
+                            <span id="store-brand-name" class="font-serif text-2xl font-bold tracking-tight text-charcoal block leading-none">Velvet Cart</span>
+                            <span id="store-tagline" class="text-[10px] uppercase tracking-widest text-stone-500 font-semibold">Fashion & Beauty Hub</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="order-3 md:order-2 w-full md:w-96 lg:w-[420px]">
+                    <div class="relative">
+                        <input
+                            type="text"
+                            id="search-input"
+                            placeholder="Search dresses, makeup, TeePublic tees, bags..."
+                            class="w-full pl-10 pr-9 py-2.5 bg-stone-100/80 border border-stone-200 rounded-full text-sm focus:outline-none focus:bg-white focus:border-rosegold-500 focus:ring-2 focus:ring-rosegold-500/20 transition-all"
+                        >
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                        <button
+                            type="button"
+                            id="clear-search-btn"
+                            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-charcoal p-1"
+                            aria-label="Clear search"
+                        >
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Controls: Sync Button -->
+                <div class="order-2 md:order-3 flex items-center gap-2">
+                    <button
+                        type="button"
+                        id="sync-now-btn"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 transition-all"
+                        title="Refresh products from Google Sheet"
+                        style="touch-action: manipulation;"
+                    >
+                        <i id="sync-icon" class="fa-solid fa-rotate text-rosegold-600"></i>
+                        <span id="sync-status-label" class="hidden sm:inline">Sample Catalog</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Promotional Banner -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-blush-100 via-cream to-amber-50/70 border-b border-stone-200/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-rosegold-400/30 text-rosegold-600 text-xs font-bold uppercase tracking-wider shadow-sm">
+                            <i class="fa-solid fa-fire text-blush-500"></i>
+                            <span>Fashion • Beauty • TeePublic • AliExpress • Alibaba • My Store</span>
+                        </div>
+                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight">
+                            Elevate Your Style & Glow Without Overspending
+                        </h1>
+                        <p class="text-stone-600 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Handpicked global deals from <strong>AliExpress</strong>, <strong>Alibaba</strong>, and <strong>TeePublic</strong> alongside our own curated local clothing collection available for direct <strong>WhatsApp</strong> orders.
+                        </p>
+                        <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                            <a href="#deals-section" class="px-6 py-3.5 rounded-full bg-charcoal hover:bg-stone-800 text-white font-semibold text-sm transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
+                                <span>Explore Deals</span>
+                                <i class="fa-solid fa-arrow-down text-xs"></i>
+                            </a>
+                            <button type="button" data-quick-source="WhatsApp" class="quick-source-btn px-4 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp"></i> My Store
+                            </button>
+                            <button type="button" data-quick-source="TeePublic" class="quick-source-btn px-4 py-3.5 rounded-full bg-white hover:bg-sky-50 text-charcoal border border-stone-200 font-semibold text-xs sm:text-sm transition-all shadow-sm">
+                                TeePublic
+                            </button>
+                            <button type="button" data-quick-source="AliExpress" class="quick-source-btn px-4 py-3.5 rounded-full bg-white hover:bg-blush-50 text-charcoal border border-stone-200 font-semibold text-xs sm:text-sm transition-all shadow-sm">
+                                AliExpress
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Showcase Cards -->
+                    <div class="lg:col-span-5 hidden sm:grid grid-cols-2 gap-4">
+                        <div class="bg-white p-3 rounded-2xl shadow-md border border-stone-100 transform -rotate-2 hover:rotate-0 transition-transform">
+                            <img
+                                src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80"
+                                alt="Makeup and Beauty Deals"
+                                onerror="this.src='https://placehold.co/400x400/FCE7EB/1F1D20?text=Makeup+%26+Beauty'"
+                                class="w-full h-40 object-cover rounded-xl mb-2.5"
+                            >
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-charcoal">Beauty & Makeup</span>
+                                <span class="text-[11px] font-bold bg-blush-100 text-blush-600 px-2 py-0.5 rounded-full">Trending</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl shadow-md border border-stone-100 transform translate-y-4 rotate-2 hover:rotate-0 transition-transform">
+                            <img
+                                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80"
+                                alt="Fashion and Apparel"
+                                onerror="this.src='https://placehold.co/400x400/FAF7F5/1F1D20?text=Fashion+%26+Tees'"
+                                class="w-full h-40 object-cover rounded-xl mb-2.5"
+                            >
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-charcoal">Fashion & Local</span>
+                                <span class="text-[11px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">In Stock</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Filters, Source Filter & Sorting Bar -->
+        <section id="deals-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-stone-200/80">
+                <!-- Category Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 no-scrollbar" id="category-filters">
+                    <button type="button" data-cat="All" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-charcoal text-white shadow-sm">
+                        All
+                    </button>
+                    <button type="button" data-cat="Fashion" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-stone-600 hover:bg-stone-100 border border-stone-200">
+                        👗 Fashion
+                    </button>
+                    <button type="button" data-cat="Beauty" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-stone-600 hover:bg-stone-100 border border-stone-200">
+                        💄 Beauty
+                    </button>
+                    <button type="button" data-cat="T-Shirts" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-stone-600 hover:bg-stone-100 border border-stone-200">
+                        👕 T-Shirts
+                    </button>
+                    <button type="button" data-cat="My Store" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-emerald-700 hover:bg-emerald-50 border border-emerald-200">
+                        🛍️ My Store
+                    </button>
+                </div>
+
+                <!-- Source Filter & Sort Dropdowns -->
+                <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+                    <select id="source-filter" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm font-medium text-charcoal focus:outline-none focus:border-rosegold-500">
+                        <option value="All">All Sources</option>
+                        <option value="AliExpress">AliExpress</option>
+                        <option value="Alibaba">Alibaba</option>
+                        <option value="TeePublic">TeePublic</option>
+                        <option value="WhatsApp">My Store (WhatsApp)</option>
+                    </select>
+                    <select id="sort-filter" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm font-medium text-charcoal focus:outline-none focus:border-rosegold-500">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Status & Count Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-4 text-xs sm:text-sm text-stone-500">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span>Showing <strong id="product-count" class="text-charcoal">0</strong> products</span>
+                    <span class="text-stone-300">•</span>
+                    <span id="catalog-mode-note" class="text-xs text-stone-500">Showing sample products</span>
+                </div>
+                <button type="button" id="reset-all-filters-btn" class="hidden text-rosegold-600 hover:underline font-medium">
+                    Clear all filters
+                </button>
+            </div>
+        </section>
+
+        <!-- Product Showcase Grid -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cards rendered dynamically via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-stone-200/80 shadow-sm mt-4">
+                <div class="w-16 h-16 rounded-full bg-blush-50 text-rosegold-500 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-charcoal mb-1">No products match your filters</h3>
+                <p class="text-stone-500 text-sm max-w-md mx-auto mb-5">Try another keyword, switch categories, or reset your filters.</p>
+                <button type="button" id="empty-reset-btn" class="px-5 py-2.5 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-stone-800 transition-colors">
+                    Reset Filters
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-stone-200 text-stone-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-stone-100">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-rosegold-500 to-blush-500 flex items-center justify-center text-white text-sm">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <span id="footer-brand-name" class="font-serif text-xl font-bold text-charcoal">Velvet Cart</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-500 leading-relaxed">
+                        Curated fashion, beauty, graphic apparel, and local store exclusives—updated dynamically via Google Sheets.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-charcoal text-sm uppercase tracking-wider mb-3">Categories</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm">
+                        <li><button type="button" data-footer-cat="Fashion" class="footer-cat-btn hover:text-rosegold-600 transition-colors">Fashion & Dresses</button></li>
+                        <li><button type="button" data-footer-cat="Beauty" class="footer-cat-btn hover:text-rosegold-600 transition-colors">Beauty & Makeup</button></li>
+                        <li><button type="button" data-footer-cat="T-Shirts" class="footer-cat-btn hover:text-rosegold-600 transition-colors">Graphic T-Shirts</button></li>
+                        <li><button type="button" data-footer-cat="My Store" class="footer-cat-btn hover:text-emerald-600 transition-colors font-medium">My Store (WhatsApp Orders)</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-charcoal text-sm uppercase tracking-wider mb-3">Disclosure</h4>
+                    <p class="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3.5 rounded-2xl border border-stone-200/70">
+                        Links to AliExpress, Alibaba, and TeePublic may be affiliate links. We may earn a commission on qualifying purchases at no extra cost to you.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-3">
+                <p>&copy; <span id="current-year"></span> <span id="copyright-brand">Velvet Cart</span>. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <span>Google Sheets Powered Storefront</span>
+                    <!-- Discreet single-tap Admin button for mobile/tablet & desktop -->
+                    <button
+                        type="button"
+                        id="footer-admin-btn"
+                        style="touch-action: manipulation;"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-stone-400 hover:text-charcoal hover:bg-stone-100 transition-colors focus:out
