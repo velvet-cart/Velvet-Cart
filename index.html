@@ -307,4 +307,1031 @@
                         type="button"
                         id="footer-admin-btn"
                         style="touch-action: manipulation;"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-stone-400 hover:text-charcoal hover:bg-stone-100 transition-colors focus:out
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-stone-400 hover:text-charcoal hover:bg-stone-100 transition-colors focus:outline-none cursor-pointer"
+                        title="Store Manager Login"
+                        aria-label="Open Admin Settings"
+                    >
+                        <i class="fa-solid fa-lock text-[10px]"></i>
+                        <span>Admin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- 1. Quick-View Product Modal -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative">
+            <button
+                type="button"
+                data-close-modal="quick-view-modal"
+                class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-stone-100 text-charcoal flex items-center justify-center shadow border border-stone-200 cursor-pointer"
+                aria-label="Close quick view"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="quick-view-content" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Admin Password Login Modal -->
+    <div id="password-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/65 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl relative">
+            <button
+                type="button"
+                data-close-modal="password-modal"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-stone-100 text-stone-500 flex items-center justify-center cursor-pointer"
+                aria-label="Close login modal"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-charcoal text-rosegold-400 flex items-center justify-center text-xl mb-4 shadow-sm">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mb-1">Admin Login</h3>
+            <p class="text-xs text-stone-500 mb-4">Enter your Store Manager password (default: <code class="bg-stone-100 px-1.5 py-0.5 rounded font-semibold">1234</code>).</p>
+            <form id="password-login-form" class="space-y-3">
+                <input
+                    type="password"
+                    id="admin-password-input"
+                    required
+                    placeholder="Enter password"
+                    class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-rosegold-500 focus:ring-2 focus:ring-rosegold-500/20"
+                >
+                <p id="password-error-msg" class="hidden text-xs text-red-600 font-medium">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i> Incorrect password. Please try again.
+                </p>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-charcoal hover:bg-stone-800 text-white text-sm font-semibold transition-colors shadow cursor-pointer">
+                    Unlock Store Manager
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Unlocked Admin / Store Manager Modal -->
+    <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/65 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl relative">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-stone-200">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal">Store Manager</h3>
+                    </div>
+                    <p class="text-xs text-stone-500">Manage your store branding, live Google Sheet sync, region mode, and admin password.</p>
+                </div>
+                <button
+                    type="button"
+                    data-close-modal="admin-panel-modal"
+                    class="w-9 h-9 rounded-full hover:bg-stone-100 text-stone-500 flex items-center justify-center shrink-0 cursor-pointer"
+                    aria-label="Close Store Manager"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="admin-settings-form" class="space-y-5 mt-5">
+                <!-- Branding -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="admin-brand-input" class="block text-xs font-bold text-charcoal mb-1.5">Store Name</label>
+                        <input
+                            type="text"
+                            id="admin-brand-input"
+                            placeholder="Velvet Cart"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-rosegold-500"
+                        >
+                    </div>
+                    <div>
+                        <label for="admin-tagline-input" class="block text-xs font-bold text-charcoal mb-1.5">Tagline</label>
+                        <input
+                            type="text"
+                            id="admin-tagline-input"
+                            placeholder="Fashion & Beauty Hub"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-rosegold-500"
+                        >
+                    </div>
+                </div>
+
+                <!-- Google Sheet CSV URL -->
+                <div>
+                    <label for="admin-sheet-url-input" class="block text-xs font-bold text-charcoal mb-1.5">
+                        Published Google Sheet CSV URL
+                    </label>
+                    <input
+                        type="url"
+                        id="admin-sheet-url-input"
+                        placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-rosegold-500"
+                    >
+                    <p class="text-[11px] text-stone-500 mt-1">
+                        Leave blank to show the built-in sample products.
+                    </p>
+                </div>
+
+                <!-- Change Password -->
+                <div>
+                    <label for="admin-new-password-input" class="block text-xs font-bold text-charcoal mb-1.5">
+                        Change Admin Password <span class="font-normal text-stone-400">(optional)</span>
+                    </label>
+                    <input
+                        type="password"
+                        id="admin-new-password-input"
+                        placeholder="Leave blank to keep current password"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-rosegold-500"
+                    >
+                </div>
+
+                <!-- Visitor Region Mode (Test / Override) -->
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                    <label for="admin-region-override" class="block text-xs font-bold text-charcoal mb-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-earth-asia text-emerald-600"></i>
+                        WhatsApp Store Region Mode (Sri Lanka Only)
+                    </label>
+                    <select id="admin-region-override" class="w-full px-3.5 py-2 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm font-medium text-charcoal focus:outline-none focus:border-emerald-500">
+                        <option value="auto">Auto-Detect Visitor Country (Default)</option>
+                        <option value="lk">Force Sri Lanka Mode (Show WhatsApp Items)</option>
+                        <option value="intl">Force International Mode (Hide WhatsApp Items)</option>
+                    </select>
+                    <p id="admin-region-status" class="text-[11px] text-emerald-800 mt-1.5">
+                        Detected visitor region: Detecting...
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button
+                        type="button"
+                        id="lock-admin-btn"
+                        class="px-4 py-2.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                        <i class="fa-solid fa-lock mr-1"></i> Lock Admin
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button
+                            type="button"
+                            data-close-modal="admin-panel-modal"
+                            class="px-4 py-2.5 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 text-xs font-semibold cursor-pointer"
+                        >
+                            Close
+                        </button>
+                        <button
+                            type="submit"
+                            class="px-5 py-2.5 rounded-xl bg-rosegold-500 hover:bg-rosegold-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+                        >
+                            <i class="fa-solid fa-rotate"></i> Save & Sync
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Setup Guide Card -->
+            <div class="mt-6 pt-5 border-t border-stone-200">
+                <h4 class="text-sm font-bold text-charcoal mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-rosegold-500"></i>
+                    Google Sheet & WhatsApp Setup Guide
+                </h4>
+                <div class="space-y-3 text-xs text-stone-600 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
+                    <div>
+                        <strong class="text-charcoal">1. Required Columns (Row 1 headers):</strong>
+                        <div class="mt-1.5 flex flex-wrap gap-1.5 font-mono text-[11px]">
+                            <span class="bg-white border border-stone-200 px-2 py-0.5 rounded">Title</span>
+                            <span class="bg-white border border-stone-200 px-2 py-0.5 rounded">Price</span>
+                            <span class="bg-white border border-stone-200 px-2 py-0.5 rounded">Category</span>
+                            <span class="bg-white border border-stone-200 px-2 py-0.5 rounded">Image</span>
+                            <span class="bg-white border border-stone-200 px-2 py-0.5 rounded">Link</span>
+                            <span class="bg-white border border-stone-200 px-2 py-0.5 rounded">Platform</span>
+                        </div>
+                    </div>
+                    <div>
+                        <strong class="text-charcoal">2. Publish as CSV:</strong>
+                        In Google Sheets, click <em>File → Share → Publish to web</em>, select your sheet and choose <strong>Comma-separated values (.csv)</strong>, click Publish, and paste the link above.
+                    </div>
+                    <div>
+                        <strong class="text-charcoal">3. Your Own Photos (ImgBB):</strong>
+                        Upload local clothing photos to <span class="font-semibold text-charcoal">imgbb.com</span> and copy the <strong>Direct Link</strong> (ends in <code>.jpg</code> or <code>.png</code>) into the <code>Image</code> column.
+                    </div>
+                    <div>
+                        <strong class="text-emerald-700">4. Order on WhatsApp Format:</strong>
+                        Set <code>Platform</code> to <code>WhatsApp</code> (or <code>Category</code> to <code>My Store</code>) and use this format in the <code>Link</code> column:
+                        <div class="mt-1 bg-white border border-emerald-200 text-emerald-800 px-2.5 py-1.5 rounded-lg font-mono text-[11px] break-all">
+                            https://wa.me/947XXXXXXXX?text=I+want+to+order+Linen+Dress
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div
+        id="toast"
+        class="fixed bottom-5 right-5 z-[60] bg-charcoal text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-stone-700 flex items-center gap-2 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none"
+        role="status"
+        aria-live="polite"
+    >
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <!-- ==================== APPLICATION SCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const STORAGE_KEYS = {
+                SHEET_URL: 'velvetcart_sheet_csv_url',
+                BRAND_NAME: 'velvetcart_brand_name',
+                TAGLINE: 'velvetcart_store_tagline',
+                PASSWORD: 'velvetcart_admin_password',
+                REGION_MODE: 'velvetcart_region_mode'
+            };
+            const DEFAULT_PASSWORD = '1234';
+
+            // Helper to generate WhatsApp order links safely
+            function makeWhatsAppUrl(phone, title) {
+                const msg = encodeURIComponent(`Hi! I would like to order: ${title}`);
+                return `https://wa.me/${phone}?text=${msg}`;
+            }
+
+            // Built-in fallback sample products
+            const SAMPLE_PRODUCTS = [
+                {
+                    id: 'sample-1',
+                    title: 'Silk Satin Cowl Neck Midi Dress',
+                    price: 16.80,
+                    priceDisplay: '$16.80',
+                    category: 'Fashion',
+                    platform: 'AliExpress',
+                    image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80',
+                    link: 'https://www.aliexpress.com',
+                    description: 'Smooth satin-finish midi dress with draped cowl neckline suitable for evenings, parties, and casual outings.'
+                },
+                {
+                    id: 'sample-2',
+                    title: 'Velvet Matte Lip Cream 6-Shade Set',
+                    price: 9.50,
+                    priceDisplay: '$9.50',
+                    category: 'Beauty',
+                    platform: 'AliExpress',
+                    image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80',
+                    link: 'https://www.aliexpress.com',
+                    description: 'Soft-focus velvet liquid lip shades crafted for everyday wear, travel touch-ups, and full glam looks.'
+                },
+                {
+                    id: 'sample-3',
+                    title: 'Vintage Botanical Illustration Graphic Tee',
+                    price: 20.00,
+                    priceDisplay: '$20.00',
+                    category: 'T-Shirts',
+                    platform: 'TeePublic',
+                    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80',
+                    link: 'https://www.teepublic.com',
+                    description: 'Lightweight combed cotton graphic t-shirt featuring artistic botanical print available in multiple colors.'
+                },
+                {
+                    id: 'sample-local-1',
+                    title: 'Floral Linen Casual Frock (Local Stock)',
+                    price: 3500,
+                    priceDisplay: 'Rs. 3,500',
+                    category: 'My Store',
+                    platform: 'WhatsApp',
+                    image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=80',
+                    link: makeWhatsAppUrl('94770000000', 'Floral Linen Casual Frock'),
+                    description: 'Breathable hand-finished linen dress available in sizes S, M, L, and XL. Tap Order on WhatsApp to confirm size, color, and delivery.'
+                },
+                {
+                    id: 'sample-4',
+                    title: 'Quilted Chain Crossbody Shoulder Bag',
+                    price: 13.40,
+                    priceDisplay: '$13.40',
+                    category: 'Fashion',
+                    platform: 'Alibaba',
+                    image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',
+                    link: 'https://www.alibaba.com',
+                    description: 'Structured quilted crossbody bag with chain strap for daily errands, brunch dates, and evening events.'
+                },
+                {
+                    id: 'sample-5',
+                    title: '18-Shade Warm Rose Eyeshadow Palette',
+                    price: 10.90,
+                    priceDisplay: '$10.90',
+                    category: 'Beauty',
+                    platform: 'Alibaba',
+                    image: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80',
+                    link: 'https://www.alibaba.com',
+                    description: 'Versatile blendable mattes and metallic shimmers designed for soft daytime eyes or bold evening makeup.'
+                },
+                {
+                    id: 'sample-6',
+                    title: 'Cozy Retro Aesthetic Graphic Tee',
+                    price: 22.00,
+                    priceDisplay: '$22.00',
+                    category: 'T-Shirts',
+                    platform: 'TeePublic',
+                    image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80',
+                    link: 'https://www.teepublic.com',
+                    description: 'Comfortable cotton graphic tee with bold retro artwork—great for layering and everyday streetwear.'
+                },
+                {
+                    id: 'sample-7',
+                    title: 'Rose Quartz Facial Roller & Gua Sha Duo',
+                    price: 7.25,
+                    priceDisplay: '$7.25',
+                    category: 'Beauty',
+                    platform: 'AliExpress',
+                    image: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80',
+                    link: 'https://www.aliexpress.com',
+                    description: 'Smooth facial massage roller and gua sha sculpting tool for your daily skincare and serum routine.'
+                }
+            ];
+
+            // State
+            let products = [...SAMPLE_PRODUCTS];
+            let selectedCategory = 'All';
+            let isAdminUnlocked = false;
+            let logoTapCount = 0;
+            let logoTapTimer = null;
+            let toastTimer = null;
+            let detectedCountryCode = 'LK';
+            let isSriLankaVisitor = true;
+            let regionDetectionStatus = 'Defaulting to Sri Lanka (LK)';
+
+            // DOM References
+            const brandNameEl = document.getElementById('store-brand-name');
+            const taglineEl = document.getElementById('store-tagline');
+            const footerBrandEl = document.getElementById('footer-brand-name');
+            const copyrightBrandEl = document.getElementById('copyright-brand');
+            const searchInput = document.getElementById('search-input');
+            const clearSearchBtn = document.getElementById('clear-search-btn');
+            const sourceFilter = document.getElementById('source-filter');
+            const sortFilter = document.getElementById('sort-filter');
+            const productGrid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const productCountEl = document.getElementById('product-count');
+            const catalogModeNote = document.getElementById('catalog-mode-note');
+            const resetAllBtn = document.getElementById('reset-all-filters-btn');
+            const syncIcon = document.getElementById('sync-icon');
+            const syncStatusLabel = document.getElementById('sync-status-label');
+            const syncNowBtn = document.getElementById('sync-now-btn');
+
+            // Set footer year
+            document.getElementById('current-year').textContent = String(new Date().getFullYear());
+
+            // Ensure default password exists
+            if (!localStorage.getItem(STORAGE_KEYS.PASSWORD)) {
+                localStorage.setItem(STORAGE_KEYS.PASSWORD, DEFAULT_PASSWORD);
+            }
+
+            // Restore branding
+            const savedBrand = localStorage.getItem(STORAGE_KEYS.BRAND_NAME);
+            const savedTagline = localStorage.getItem(STORAGE_KEYS.TAGLINE);
+            applyBranding(savedBrand || 'Velvet Cart', savedTagline || 'Fashion & Beauty Hub');
+            // ---------- Utility Functions ----------
+            function escapeHtml(str) {
+                if (str === null || str === undefined) return '';
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function sanitizeUrl(url) {
+                if (!url) return '#';
+                const trimmed = String(url).trim();
+                return /^https?:\/\//i.test(trimmed) ? trimmed : '#';
+            }
+
+            function isWhatsAppProduct(item) {
+                const platform = String(item.platform || '').toLowerCase();
+                const category = String(item.category || '').toLowerCase();
+                const link = String(item.link || '').toLowerCase();
+                return (
+                    platform === 'whatsapp' ||
+                    platform.includes('whatsapp') ||
+                    category === 'my store' ||
+                    link.includes('wa.me') ||
+                    link.includes('whatsapp')
+                );
+            }
+
+            function getPlatformBadgeStyle(platform, isWA) {
+                if (isWA) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                const p = String(platform || '').toLowerCase();
+                if (p.includes('teepublic')) return 'bg-sky-50 text-sky-700 border-sky-200';
+                if (p.includes('alibaba')) return 'bg-amber-50 text-amber-800 border-amber-200';
+                return 'bg-red-50 text-red-600 border-red-200';
+            }
+
+            function applyBranding(name, tagline) {
+                if (brandNameEl) brandNameEl.textContent = name;
+                if (footerBrandEl) footerBrandEl.textContent = name;
+                if (copyrightBrandEl) copyrightBrandEl.textContent = name;
+                if (taglineEl) taglineEl.textContent = tagline;
+                document.title = `${name} | ${tagline}`;
+            }
+
+            function showToast(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                const icon = document.getElementById('toast-icon');
+                const msgEl = document.getElementById('toast-message');
+                if (!toast || !icon || !msgEl) return;
+
+                msgEl.textContent = message;
+                if (type === 'error') {
+                    icon.className = 'fa-solid fa-circle-exclamation text-red-400';
+                } else if (type === 'info') {
+                    icon.className = 'fa-solid fa-circle-info text-sky-400';
+                } else {
+                    icon.className = 'fa-solid fa-circle-check text-emerald-400';
+                }
+
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 3200);
+            }
+
+            function openModal(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+            }
+
+            function closeModal(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }
+
+            // Close modals when clicking [data-close-modal]
+            document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    closeModal(btn.getAttribute('data-close-modal'));
+                });
+            });
+
+            // Close modals when clicking backdrop
+            ['quick-view-modal', 'password-modal', 'admin-panel-modal'].forEach((modalId) => {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) closeModal(modalId);
+                    });
+                }
+            });
+
+            // ---------- Admin Access & Settings ----------
+            function triggerAdminLogin() {
+                if (isAdminUnlocked) {
+                    openAdminPanel();
+                    return;
+                }
+                const pwInput = document.getElementById('admin-password-input');
+                const errMsg = document.getElementById('password-error-msg');
+                if (pwInput) pwInput.value = '';
+                if (errMsg) errMsg.classList.add('hidden');
+                openModal('password-modal');
+                setTimeout(() => {
+                    if (pwInput) pwInput.focus();
+                }, 60);
+            }
+
+            function openAdminPanel() {
+                document.getElementById('admin-brand-input').value = localStorage.getItem(STORAGE_KEYS.BRAND_NAME) || 'Velvet Cart';
+                document.getElementById('admin-tagline-input').value = localStorage.getItem(STORAGE_KEYS.TAGLINE) || 'Fashion & Beauty Hub';
+                document.getElementById('admin-sheet-url-input').value = localStorage.getItem(STORAGE_KEYS.SHEET_URL) || '';
+                document.getElementById('admin-new-password-input').value = '';
+                const regionSelect = document.getElementById('admin-region-override');
+                if (regionSelect) {
+                    regionSelect.value = localStorage.getItem(STORAGE_KEYS.REGION_MODE) || 'auto';
+                }
+                const regionStatus = document.getElementById('admin-region-status');
+                if (regionStatus) {
+                    regionStatus.textContent = `Current status: ${regionDetectionStatus} • Showing ${isSriLankaVisitor ? 'Sri Lanka + Affiliate' : 'International Affiliate Only'}`;
+                }
+                openModal('admin-panel-modal');
+            }
+
+            // (a) Triple-click / triple-tap brand logo within 1.5s
+            document.getElementById('brand-logo-btn').addEventListener('click', () => {
+                logoTapCount += 1;
+                clearTimeout(logoTapTimer);
+                if (logoTapCount >= 3) {
+                    logoTapCount = 0;
+                    triggerAdminLogin();
+                } else {
+                    logoTapTimer = setTimeout(() => {
+                        logoTapCount = 0;
+                    }, 1500);
+                }
+            });
+
+            // (b) Single-tap discreet padlock Admin button in footer
+            document.getElementById('footer-admin-btn').addEventListener('click', () => {
+                triggerAdminLogin();
+            });
+
+            // Password form submit
+            document.getElementById('password-login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const entered = document.getElementById('admin-password-input').value;
+                const stored = localStorage.getItem(STORAGE_KEYS.PASSWORD) || DEFAULT_PASSWORD;
+
+                if (entered === stored) {
+                    isAdminUnlocked = true;
+                    closeModal('password-modal');
+                    openAdminPanel();
+                    showToast('Admin unlocked');
+                } else {
+                    document.getElementById('password-error-msg').classList.remove('hidden');
+                    showToast('Invalid password', 'error');
+                }
+            });
+
+            // Admin settings save & sync
+            document.getElementById('admin-settings-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const nextBrand = document.getElementById('admin-brand-input').value.trim() || 'Velvet Cart';
+                const nextTagline = document.getElementById('admin-tagline-input').value.trim() || 'Fashion & Beauty Hub';
+                const nextSheetUrl = document.getElementById('admin-sheet-url-input').value.trim();
+                const nextPassword = document.getElementById('admin-new-password-input').value;
+                const nextRegionMode = document.getElementById('admin-region-override').value || 'auto';
+
+                localStorage.setItem(STORAGE_KEYS.BRAND_NAME, nextBrand);
+                localStorage.setItem(STORAGE_KEYS.TAGLINE, nextTagline);
+                localStorage.setItem(STORAGE_KEYS.REGION_MODE, nextRegionMode);
+
+                if (nextSheetUrl) {
+                    localStorage.setItem(STORAGE_KEYS.SHEET_URL, nextSheetUrl);
+                } else {
+                    localStorage.removeItem(STORAGE_KEYS.SHEET_URL);
+                }
+
+                if (nextPassword && nextPassword.length >= 3) {
+                    localStorage.setItem(STORAGE_KEYS.PASSWORD, nextPassword);
+                } else if (nextPassword && nextPassword.length < 3) {
+                    showToast('Password must be at least 3 characters', 'error');
+                    return;
+                }
+
+                applyBranding(nextBrand, nextTagline);
+                applyRegionVisibility();
+                closeModal('admin-panel-modal');
+                await syncProductsFromSheet(true);
+            });
+
+            // Lock admin button
+            document.getElementById('lock-admin-btn').addEventListener('click', () => {
+                isAdminUnlocked = false;
+                closeModal('admin-panel-modal');
+                showToast('Admin locked', 'info');
+            });
+
+            // Header sync button
+            syncNowBtn.addEventListener('click', async () => {
+                await syncProductsFromSheet(true);
+            });
+
+            // ---------- CSV Parsing & Google Sheet Sync ----------
+            function parseCsvRows(csvText) {
+                const rows = [];
+                let currentRow = [];
+                let currentVal = '';
+                let inQuotes = false;
+                const text = String(csvText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+                for (let i = 0; i < text.length; i++) {
+                    const ch = text[i];
+                    const next = text[i + 1];
+                    if (inQuotes) {
+                        if (ch === '"' && next === '"') {
+                            currentVal += '"';
+                            i++;
+                        } else if (ch === '"') {
+                            inQuotes = false;
+                        } else {
+                            currentVal += ch;
+                        }
+                    } else {
+                        if (ch === '"') {
+                            inQuotes = true;
+                        } else if (ch === ',') {
+                            currentRow.push(currentVal);
+                            currentVal = '';
+                        } else if (ch === '\n') {
+                            currentRow.push(currentVal);
+                            rows.push(currentRow);
+                            currentRow = [];
+                            currentVal = '';
+                        } else {
+                            currentVal += ch;
+                        }
+                    }
+                }
+                if (currentVal.length > 0 || currentRow.length > 0) {
+                    currentRow.push(currentVal);
+                    rows.push(currentRow);
+                }
+                return rows.filter((r) => r.some((cell) => cell.trim() !== ''));
+            }
+
+            function parseProductsCsv(csvText) {
+                const rows = parseCsvRows(csvText);
+                if (rows.length < 2) return [];
+
+                const headers = rows[0].map((h) => h.trim().toLowerCase());
+                const items = [];
+
+                for (let r = 1; r < rows.length; r++) {
+                    const record = {};
+                    headers.forEach((h, idx) => {
+                        record[h] = (rows[r][idx] || '').trim();
+                    });
+
+                    const title = record.title || '';
+                    const link = record.link || record.affiliatelink || '';
+                    if (!title || !link) continue;
+
+                    const rawPrice = record.price || '';
+                    const numericPrice = parseFloat(String(rawPrice).replace(/[^0-9.]/g, ''));
+                    const priceDisplay = rawPrice
+                        ? (/[a-zA-Z$€£]/.test(rawPrice) ? rawPrice : `$${(Number.isNaN(numericPrice) ? 0 : numericPrice).toFixed(2)}`)
+                        : '$0.00';
+
+                    const category = record.category || 'Fashion';
+                    const platform = record.platform || (category.toLowerCase() === 'my store' ? 'WhatsApp' : 'AliExpress');
+                    const image = record.image || record.imageurl || 'https://placehold.co/500x500/FCE7EB/1F1D20?text=Velvet+Cart';
+                    const description = record.description || '';
+
+                    items.push({
+                        id: `csv-${r}`,
+                        title,
+                        price: Number.isNaN(numericPrice) ? 0 : numericPrice,
+                        priceDisplay,
+                        category,
+                        platform,
+                        image,
+                        link,
+                        description
+                    });
+                }
+
+                return items;
+            }
+
+            async function syncProductsFromSheet(showFeedback = false) {
+                const sheetUrl = localStorage.getItem(STORAGE_KEYS.SHEET_URL);
+                if (!sheetUrl) {
+                    products = [...SAMPLE_PRODUCTS];
+                    syncStatusLabel.textContent = 'Sample Catalog';
+                    catalogModeNote.textContent = 'Showing sample products';
+                    renderProducts();
+                    if (showFeedback) {
+                        showToast('Settings saved (using sample catalog)', 'info');
+                    }
+                    return;
+                }
+
+                syncIcon.classList.add('fa-spin');
+                syncStatusLabel.textContent = 'Syncing...';
+
+                try {
+                    const response = await fetch(sheetUrl, { cache: 'no-store' });
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    const csvText = await response.text();
+                    const parsed = parseProductsCsv(csvText);
+
+                    if (parsed.length > 0) {
+                        products = parsed;
+                        syncStatusLabel.textContent = 'Live Sheet';
+                        catalogModeNote.textContent = `Synced ${parsed.length} items from Google Sheet`;
+                        renderProducts();
+                        if (showFeedback) {
+                            showToast(`Synced ${parsed.length} products from Google Sheet`);
+                        }
+                    } else {
+                        throw new Error('No valid product rows found');
+                    }
+                } catch (err) {
+                    products = [...SAMPLE_PRODUCTS];
+                    syncStatusLabel.textContent = 'Sync Error';
+                    catalogModeNote.textContent = 'Could not load sheet — showing sample products';
+                    renderProducts();
+                    if (showFeedback) {
+                        showToast('Failed to sync CSV URL. Showing sample products.', 'error');
+                                            }
+                } finally {
+                    syncIcon.classList.remove('fa-spin');
+                }
+            }
+
+            // ---------- Region Detection (Sri Lanka-Only WhatsApp Store) ----------
+            function applyRegionVisibility() {
+                const mode = localStorage.getItem(STORAGE_KEYS.REGION_MODE) || 'auto';
+                if (mode === 'lk') {
+                    isSriLankaVisitor = true;
+                } else if (mode === 'intl') {
+                    isSriLankaVisitor = false;
+                } else {
+                    isSriLankaVisitor = (detectedCountryCode === 'LK');
+                }
+
+                const catMyStoreBtn = document.getElementById('cat-mystore-btn');
+                const heroMyStoreBtn = document.getElementById('hero-mystore-btn');
+                const footerMyStoreItem = document.getElementById('footer-mystore-item');
+                const sourceOptionWA = document.getElementById('source-option-whatsapp');
+
+                if (catMyStoreBtn) catMyStoreBtn.classList.toggle('hidden', !isSriLankaVisitor);
+                if (heroMyStoreBtn) heroMyStoreBtn.classList.toggle('hidden', !isSriLankaVisitor);
+                if (footerMyStoreItem) footerMyStoreItem.classList.toggle('hidden', !isSriLankaVisitor);
+                if (sourceOptionWA) {
+                    sourceOptionWA.hidden = !isSriLankaVisitor;
+                    sourceOptionWA.disabled = !isSriLankaVisitor;
+                }
+
+                if (!isSriLankaVisitor) {
+                    if (selectedCategory === 'My Store') {
+                        selectedCategory = 'All';
+                        updateCategoryPillStyles('All');
+                    }
+                    if (sourceFilter.value === 'WhatsApp') {
+                        sourceFilter.value = 'All';
+                    }
+                }
+
+                const regionStatus = document.getElementById('admin-region-status');
+                if (regionStatus) {
+                    regionStatus.textContent = `Current status: ${regionDetectionStatus} • Showing ${isSriLankaVisitor ? 'Sri Lanka + Affiliate' : 'International Affiliate Only'}`;
+                }
+            }
+
+            async function detectVisitorCountry() {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 3500);
+                try {
+                    const res = await fetch('https://ipapi.co/country/', {
+                        signal: controller.signal,
+                        cache: 'no-store'
+                    });
+                    clearTimeout(timeoutId);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const code = (await res.text()).trim().toUpperCase();
+                    if (/^[A-Z]{2}$/.test(code)) {
+                        detectedCountryCode = code;
+                        regionDetectionStatus = `Detected: ${code}`;
+                    } else {
+                        detectedCountryCode = 'LK';
+                        regionDetectionStatus = 'Fallback: Sri Lanka (LK)';
+                    }
+                } catch (err) {
+                    clearTimeout(timeoutId);
+                    detectedCountryCode = 'LK';
+                    regionDetectionStatus = 'Fallback: Sri Lanka (LK — offline/blocked)';
+                }
+                applyRegionVisibility();
+                renderProducts();
+            }
+
+            // ---------- Product Rendering & Quick View ----------
+            function updateCategoryPillStyles(cat) {
+                document.querySelectorAll('.cat-pill').forEach((btn) => {
+                    const pillCat = btn.getAttribute('data-cat');
+                    const isHidden = btn.classList.contains('hidden');
+                    if (pillCat === cat) {
+                        btn.className = `cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-charcoal text-white shadow-sm${isHidden ? ' hidden' : ''}`;
+                    } else if (pillCat === 'My Store') {
+                        btn.className = `cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-emerald-700 hover:bg-emerald-50 border border-emerald-200${isHidden ? ' hidden' : ''}`;
+                    } else {
+                        btn.className = `cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-stone-600 hover:bg-stone-100 border border-stone-200${isHidden ? ' hidden' : ''}`;
+                    }
+                });
+            }
+
+            function setCategory(cat) {
+                selectedCategory = cat;
+                updateCategoryPillStyles(cat);
+                renderProducts();
+            }
+
+            function resetFilters() {
+                selectedCategory = 'All';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                sourceFilter.value = 'All';
+                sortFilter.value = 'featured';
+                setCategory('All');
+            }
+
+            function openQuickView(item) {
+                const isWA = isWhatsAppProduct(item);
+                const safeLink = sanitizeUrl(item.link);
+                const safeImage = sanitizeUrl(item.image) || 'https://placehold.co/600x600/FCE7EB/1F1D20?text=Velvet+Cart';
+
+                const buttonHtml = isWA
+                    ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-all shadow-lg flex items-center justify-center gap-2">
+                           <i class="fa-brands fa-whatsapp text-lg"></i>
+                           <span>Order on WhatsApp</span>
+                       </a>`
+                    : `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer sponsored" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-charcoal to-stone-800 hover:from-rosegold-600 hover:to-blush-600 text-white font-semibold text-sm transition-all shadow-lg flex items-center justify-center gap-2">
+                           <span>Buy on ${escapeHtml(item.platform)}</span>
+                           <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                       </a>`;
+
+                document.getElementById('quick-view-content').innerHTML = `
+                    <div class="bg-stone-100 aspect-square md:aspect-auto md:h-full relative">
+                        <img
+                            src="${escapeHtml(safeImage)}"
+                            alt="${escapeHtml(item.title)}"
+                            onerror="this.src='https://placehold.co/600x600/FCE7EB/1F1D20?text=Velvet+Cart'"
+                            class="w-full h-full object-cover"
+                        >
+                        <span class="absolute top-4 left-4 ${isWA ? 'bg-emerald-600' : 'bg-charcoal'} text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                            ${escapeHtml(isWA ? 'My Store • LK Delivery' : item.platform)}
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2 text-xs">
+                                <span class="font-bold uppercase tracking-wider ${isWA ? 'text-emerald-700' : 'text-rosegold-600'}">${escapeHtml(item.category)}</span>
+                                <span class="text-stone-300">•</span>
+                                <span class="font-semibold text-stone-500">${escapeHtml(isWA ? 'Sri Lanka Only' : item.platform)}</span>
+                            </div>
+                            <h2 class="font-serif text-xl sm:text-2xl font-bold text-charcoal mb-3">${escapeHtml(item.title)}</h2>
+                            <p class="text-stone-600 text-sm leading-relaxed mb-6">
+                                ${escapeHtml(item.description || (isWA ? 'Available locally from our store. Tap Order on WhatsApp to confirm size, color, and delivery details.' : 'Curated deal selected from our partner platform. Click below to check current options and pricing.'))}
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline gap-3 mb-4 p-3 rounded-2xl ${isWA ? 'bg-emerald-50/70 border border-emerald-100' : 'bg-blush-50/70 border border-blush-100'}">
+                                <span class="text-2xl font-bold text-charcoal">${escapeHtml(item.priceDisplay)}</span>
+                            </div>
+                            ${buttonHtml}
+                        </div>
+                    </div>
+                `;
+                openModal('quick-view-modal');
+            }
+
+            function renderProducts() {
+                const query = searchInput.value.toLowerCase().trim();
+                const source = sourceFilter.value;
+                const sortBy = sortFilter.value;
+
+                let filtered = products.filter((item) => {
+                    const isWA = isWhatsAppProduct(item);
+                    if (isWA && !isSriLankaVisitor) return false;
+                    const matchCat =
+                        selectedCategory === 'All' ||
+                        item.category.toLowerCase() === selectedCategory.toLowerCase() ||
+                        (selectedCategory === 'My Store' && isWA);
+                    const matchSource =
+                        source === 'All' ||
+                        item.platform.toLowerCase() === source.toLowerCase() ||
+                        (source === 'WhatsApp' && isWA);
+                    const matchSearch =
+                        !query ||
+                        item.title.toLowerCase().includes(query) ||
+                        item.category.toLowerCase().includes(query) ||
+                        item.platform.toLowerCase().includes(query) ||
+                        (item.description && item.description.toLowerCase().includes(query));
+                    return matchCat && matchSource && matchSearch;
+                });
+
+                if (sortBy === 'price-low') {
+                    filtered.sort((a, b) => a.price - b.price);
+                } else if (sortBy === 'price-high') {
+                    filtered.sort((a, b) => b.price - a.price);
+                }
+
+                const hasFilters = selectedCategory !== 'All' || source !== 'All' || query !== '';
+                resetAllBtn.classList.toggle('hidden', !hasFilters);
+                productCountEl.textContent = String(filtered.length);
+                productGrid.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+                emptyState.classList.add('hidden');
+
+                filtered.forEach((item) => {
+                    const isWA = isWhatsAppProduct(item);
+                    const safeLink = sanitizeUrl(item.link);
+                    const safeImage = sanitizeUrl(item.image) || 'https://placehold.co/500x500/FCE7EB/1F1D20?text=Velvet+Cart';
+                    const badgeStyle = getPlatformBadgeStyle(item.platform, isWA);
+
+                    const card = document.createElement('article');
+                    card.className = 'group bg-white rounded-2xl border border-stone-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between';
+
+                    const actionBtn = isWA
+                        ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm">
+                               <i class="fa-brands fa-whatsapp text-base"></i>
+                               <span>Order on WhatsApp</span>
+                           </a>`
+                        : `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer sponsored" class="w-full py-2.5 px-4 rounded-xl bg-charcoal hover:bg-rosegold-600 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm">
+                               <span>Buy on ${escapeHtml(item.platform)}</span>
+                               <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                           </a>`;
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="relative aspect-square bg-stone-100 overflow-hidden cursor-pointer qv-trigger">
+                                <img
+                                    src="${escapeHtml(safeImage)}"
+                                    alt="${escapeHtml(item.title)}"
+                                    onerror="this.src='https://placehold.co/500x500/FCE7EB/1F1D20?text=Velvet+Cart'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                ${isWA ? `<span class="absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1"><i class="fa-solid fa-truck-fast text-[9px]"></i> LK Delivery</span>` : ''}
+                                <span class="absolute top-3 right-3 ${badgeStyle} border text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                                    ${escapeHtml(isWA ? 'My Store' : item.platform)}
+                                </span>
+                                <span class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-200 bg-white/95 text-charcoal text-xs font-semibold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap flex items-center gap-1.5">
+                                    <i class="fa-regular fa-eye"></i> Quick View
+                                </span>
+                            </div>
+                            <div class="p-4">
+                                <div class="text-[11px] text-stone-400 font-medium mb-1 truncate">${escapeHtml(item.category)}</div>
+                                <h3 class="qv-trigger font-semibold text-charcoal text-sm sm:text-[15px] leading-snug line-clamp-2 hover:text-rosegold-600 cursor-pointer transition-colors min-h-[2.5rem]">
+                                    ${escapeHtml(item.title)}
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="px-4 pb-4 pt-1">
+                            <div class="flex items-baseline gap-2 mb-3">
+                                <span class="text-lg font-bold text-charcoal">${escapeHtml(item.priceDisplay)}</span>
+                            </div>
+                            ${actionBtn}
+                        </div>
+                    `;
+
+                    card.querySelectorAll('.qv-trigger').forEach((el) => {
+                        el.addEventListener('click', () => openQuickView(item));
+                    });
+
+                    productGrid.appendChild(card);
+                });
+            }
+
+            // ---------- Filter Event Listeners ----------
+            document.querySelectorAll('.cat-pill').forEach((btn) => {
+                btn.addEventListener('click', () => setCategory(btn.getAttribute('data-cat')));
+            });
+
+            document.querySelectorAll('.quick-source-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    sourceFilter.value = btn.getAttribute('data-quick-source');
+                    document.getElementById('deals-section').scrollIntoView({ behavior: 'smooth' });
+                    renderProducts();
+                });
+            });
+
+            document.querySelectorAll('.footer-cat-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    setCategory(btn.getAttribute('data-footer-cat'));
+                    document.getElementById('deals-section').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                clearSearchBtn.classList.toggle('hidden', e.target.value.trim().length === 0);
+                renderProducts();
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderProducts();
+            });
+
+            sourceFilter.addEventListener('change', renderProducts);
+            sortFilter.addEventListener('change', renderProducts);
+            resetAllBtn.addEventListener('click', resetFilters);
+            document.getElementById('empty-reset-btn').addEventListener('click', resetFilters);
+
+            // ---------- Initial Load ----------
+            applyRegionVisibility();
+            renderProducts();
+            detectVisitorCountry();
+            if (localStorage.getItem(STORAGE_KEYS.SHEET_URL)) {
+                syncProductsFromSheet(false);
+            }
+
+            // (c) Automatically open Admin Login if ?admin is in the URL query string
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('admin')) {
+                triggerAdminLogin();
+            }
+        });
+    </script>
+</body>
+</html>
+```
